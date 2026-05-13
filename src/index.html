@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dre Home Command Center</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar" aria-label="Dashboard navigation">
+        <div class="brand">
+          <div class="brand-mark">D</div>
+          <div>
+            <strong>Dre Home</strong>
+            <span>Command Center</span>
+          </div>
+        </div>
+        <nav>
+          <button class="active" data-filter="all">All devices</button>
+          <button data-filter="online">Online</button>
+          <button data-filter="warning">Warnings</button>
+          <button data-filter="offline">Offline</button>
+          <button data-filter="security">Security</button>
+          <button data-filter="climate">Climate</button>
+        </nav>
+        <div class="sidebar-card">
+          <span>Security score</span>
+          <strong id="security-score">--</strong>
+          <div class="bar"><i id="security-bar"></i></div>
+          <p>Demo score based on online, warning, and offline device states.</p>
+        </div>
+      </aside>
+
+      <main>
+        <header class="hero">
+          <div>
+            <span class="eyebrow">Remote home dashboard · demo build</span>
+            <h1>Your devices, one clean control panel.</h1>
+            <p>
+              A starter dashboard for cameras, lights, sensors, router status, garage access,
+              and future smart-home integrations.
+            </p>
+          </div>
+          <div class="hero-actions">
+            <button id="reset-demo">Reset demo</button>
+            <a href="https://vscode.aidre.shop" target="_blank" rel="noreferrer">Open IDE</a>
+          </div>
+        </header>
+
+        <section class="stats" aria-label="Device status summary">
+          <article><span>Online</span><strong id="online-count">0</strong></article>
+          <article><span>Warnings</span><strong id="warning-count">0</strong></article>
+          <article><span>Offline</span><strong id="offline-count">0</strong></article>
+          <article><span>Active</span><strong id="active-count">0</strong></article>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <div>
+              <span class="eyebrow">Live overview</span>
+              <h2>Home devices</h2>
+            </div>
+            <span class="refresh">Last refresh <b id="last-refresh">--:--</b></span>
+          </div>
+          <div id="device-grid" class="device-grid" aria-live="polite"></div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
